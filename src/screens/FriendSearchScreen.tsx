@@ -60,6 +60,8 @@ const mockFriendSuggestions: User[] = [
   }
 ];
 
+const ADDED_FRIENDS_KEY = '@unieats_added_friends';
+
 const FriendCard = ({ user, isAdded, onAddFriend }: { user: User; isAdded: boolean; onAddFriend: (uid: string) => void }) => {
   const handleAddFriend = () => {
     onAddFriend(user.uid);
@@ -107,7 +109,20 @@ export default function FriendSearchScreen({ navigation }: FriendSearchScreenPro
 
   useEffect(() => {
     loadCurrentUser();
+    loadAddedFriends();
   }, []);
+
+  const loadAddedFriends = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(ADDED_FRIENDS_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) setAddedIds(parsed.filter((id) => typeof id === 'string'));
+      }
+    } catch (error) {
+      console.error('Error loading added friends:', error);
+    }
+  };
 
   useEffect(() => {
     filterFriends();
@@ -138,7 +153,14 @@ export default function FriendSearchScreen({ navigation }: FriendSearchScreenPro
   };
 
   const handleAddFriend = (uid: string) => {
-    setAddedIds(prev => (prev.includes(uid) ? prev : [...prev, uid]));
+    setAddedIds(prev => {
+      if (prev.includes(uid)) return prev;
+      const next = [...prev, uid];
+      AsyncStorage.setItem(ADDED_FRIENDS_KEY, JSON.stringify(next)).catch((error) => {
+        console.error('Error saving added friends:', error);
+      });
+      return next;
+    });
     console.log('Friend request sent to:', uid);
   };
 
