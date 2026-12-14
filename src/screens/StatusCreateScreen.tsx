@@ -108,6 +108,8 @@ export default function StatusCreateScreen({ navigation }: StatusCreateScreenPro
           await AsyncStorage.setItem(STATUSES_STORAGE_KEY, JSON.stringify(storedStatuses));
         } catch (storageError) {
           console.warn('Failed to persist status locally:', storageError);
+          Alert.alert('Error', 'Status could not be saved on this device. Please try again.');
+          return;
         }
 
         Alert.alert('Success', 'Status created successfully!', [
