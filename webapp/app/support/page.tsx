@@ -125,6 +125,17 @@ export default function SupportPage() {
           </div>
         </div>
 
+        <div className="bg-orange-50 border border-orange-100 rounded-lg shadow-md p-8 mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Send feedback</h2>
+          <p className="text-gray-600 mb-4">
+            Tell us what is working and what should change. Write to{' '}
+            <a href="mailto:support@unieatsapp.example" className="text-orange-600 hover:text-orange-700 font-medium">
+              support@unieatsapp.example
+            </a>
+            .
+          </p>
+        </div>
+
         <footer className="border-t border-gray-200 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-sm text-gray-500">
