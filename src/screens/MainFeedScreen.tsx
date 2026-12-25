@@ -213,12 +213,18 @@ export default function MainFeedScreen({ navigation }: MainFeedScreenProps) {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={<Text style={styles.emptyText}>No statuses yet</Text>}
       />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  emptyText: {
+    textAlign: 'center',
+    color: '#666',
+    marginTop: 40,
+  },
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
