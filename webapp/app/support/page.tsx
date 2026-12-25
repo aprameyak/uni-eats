@@ -129,8 +129,8 @@ export default function SupportPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Send feedback</h2>
           <p className="text-gray-600 mb-4">
             Tell us what is working and what should change. Write to{' '}
-            <a href="mailto:support@unieatsapp.example" className="text-orange-600 hover:text-orange-700 font-medium">
-              support@unieatsapp.example
+            <a href="mailto:aprameyakannan@gmail.com" className="text-orange-600 hover:text-orange-700 font-medium">
+              aprameyakannan@gmail.com
             </a>
             .
           </p>
