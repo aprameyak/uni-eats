@@ -39,6 +39,7 @@ export default function StatusCreateScreen({ navigation }: StatusCreateScreenPro
   const [campusMode, setCampusMode] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [locationDenied, setLocationDenied] = useState(false);
 
   useEffect(() => {
     requestLocationPermission();
@@ -46,6 +47,7 @@ export default function StatusCreateScreen({ navigation }: StatusCreateScreenPro
 
   const requestLocationPermission = async () => {
     const { status } = await Location.requestForegroundPermissionsAsync();
+    setLocationDenied(status !== 'granted');
     if (status === 'granted') {
       getCurrentLocation();
     }
@@ -216,6 +218,11 @@ export default function StatusCreateScreen({ navigation }: StatusCreateScreenPro
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Location</Text>
+          {locationDenied && (
+            <Text style={styles.locationNotice}>
+              Location access is off. Pick a location below.
+            </Text>
+          )}
           <TouchableOpacity
             style={styles.locationSelector}
             onPress={() => setShowLocationPicker(!showLocationPicker)}
@@ -349,6 +356,10 @@ const styles = StyleSheet.create({
   },
   section: {
     marginBottom: 24,
+  },
+  locationNotice: {
+    color: '#8a6d3b',
+    marginBottom: 8,
   },
   sectionTitle: {
     fontSize: 18,
