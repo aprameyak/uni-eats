@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UniEats Admin Portal",
-  description: "Admin portal for UniEats social eating platform",
+  metadataBase: new URL("https://unieatsadmin.aprameyakannan.com"),
+  title: "UniEats",
+  description: "UniEats helps university students connect through food.",
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',

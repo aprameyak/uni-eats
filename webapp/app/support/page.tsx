@@ -1,5 +1,10 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'UniEats Support',
+  alternates: { canonical: '/support' },
+};
+
 export default function SupportPage() {
   return (
     <div className="min-h-screen bg-orange-50">

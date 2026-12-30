@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unieatsadmin.aprameyakannan.com/sitemap.xml
