@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "UniEats Admin Portal",
   description: "Admin portal for UniEats social eating platform",
   icons: {
